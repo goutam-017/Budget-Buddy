@@ -1,0 +1,66 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/e_f_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="container">
+
+            <h1>Edit Your Profile</h1>
+
+            <form action="" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                 <div class="profile-img">
+                    <div class="show-img">
+                        {% if data and data.uimage %}
+                            <img src="{{ data.uimage.url }}" alt="Profile Image">
+                        {% else %}
+                            <img src="{% static 'images/default.png' %}" alt="Default Image">
+                        {% endif %}
+                    </div>
+
+                    <div class="input-area">
+                        <input type="file" name="image">
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-row-div">
+                        <div class="profile-row">
+                            <span>Username</span>
+                            <input type="text" value="{{ user.username }}" name="username" id="" placeholder="Username"
+                                readonly>
+                        </div>
+                        <div class="profile-row">
+                            <span>First Name</span>
+                            <input type="text" value="{{ user.first_name }}" name="fname" id="" placeholder="First Name"
+                                required>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>Last Name</span>
+                            <input type="text" value="{{ user.last_name }}" name="lname" id="" placeholder="Last Name"
+                                required>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>Email</span>
+                            <input type="email" value="{{ user.email }}" name="email" id="" placeholder="Email"
+                                required>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+
+</center>
+{% endblock %}

@@ -1,0 +1,186 @@
+center {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    .rightside-bar {
+        width: 85%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+
+        .cards {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+            .card {
+                width: 25%;
+                height: 100%;
+                border-radius: 20px;
+                background-color: #fff;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+
+                .income {
+                    width: 100%;
+                    height: 50%;
+
+                    h3 {
+                        color: #7e838e;
+                    }
+
+                    h1 {
+                        color: #22c55e;
+                    }
+                }
+
+                .expenses {
+                    width: 100%;
+                    height: 50%;
+
+                    h3 {
+                        color: #7e838e;
+                    }
+
+                    h1 {
+                        color: #ef4444;
+                    }
+                }
+
+                .budget {
+                    width: 100%;
+                    height: 50%;
+
+                    h3 {
+                        color: #7e838e;
+                    }
+
+                    h1 {
+                        color: #ffd900;
+                    }
+
+                }
+
+                .btn-income {
+                    width: 150px;
+                    padding: 10px;
+                    background-color: #22c55e;
+                }
+
+                .btn-income:hover {
+                    background-color: #16a34a;
+                    transform: translateY(-2px);
+                }
+
+                .btn-expenses {
+                    width: 150px;
+                    padding: 10px;
+                    background-color: #ef4444;
+                }
+
+                .btn-expenses:hover {
+                    background-color: #dc2626;
+                    transform: translateY(-2px);
+                }
+
+                .btn-budget {
+                    width: 150px;
+                    padding: 10px;
+                    background-color: #ffde21;
+                }
+
+                .btn-budget:hover {
+                    background-color: #e1c93d;
+                    transform: translateY(-2px);
+                }
+
+                button {
+                    border: none;
+                    border-radius: 5px;
+                    font-size: 15px;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease, transform 0.2s ease;
+                    color: #fff;
+                }
+            }
+        }
+
+        .h-line {
+            width: 95%;
+            height: 4px;
+            background-color: gainsboro;
+            border-radius: 20px;
+        }
+
+        .bottomcards {
+            width: 90%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+
+            .card {
+                width: 30%;
+                height: 250px;
+                border-radius: 20px;
+                background-color: #fff;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+
+                .balance {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+
+                    h3 {
+                        color: #7e838e;
+                    }
+
+                    h1 {
+                        color: #2563eb;
+                    }
+
+                    p {
+                        color: #7e838e;
+                    }
+
+
+                }
+            }
+
+
+
+            .chart {
+                width: 50%;
+                border-radius: 20px;
+                background-color: #fff;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+                p {
+                    text-align: center;
+                    color: #7e838e;
+                }
+
+                canvas {
+                    padding: 15px;
+                }
+            }
+        }
+    }
+
+
+}

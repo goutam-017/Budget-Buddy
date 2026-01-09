@@ -1,0 +1,171 @@
+center {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    .rightside-bar {
+        width: 85%;
+        height: 90vh;
+
+        .container {
+            max-width: 600px;
+            margin-top: 20px;
+            padding: 32px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .head-text {
+                h1 {
+                    font-size: 26px;
+                    color: #111827;
+                    margin-bottom: 6px;
+                    text-align: center;
+                }
+
+                p {
+                    font-size: 14px;
+                    color: #6b7280;
+                    margin-bottom: 30px;
+                    text-align: center;
+                }
+
+            }
+
+            .profile-img {
+                width: 100%;
+                height: auto;
+                display: grid;
+                place-items: center;
+
+                .show-img {
+                    width: 144px;
+                    height: 144px;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    background-color: greenyellow;
+                    border: 2px solid #d1d5db;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+
+                    }
+                }
+            }
+
+            .profile-card {
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                padding: 20px;
+
+                .profile-row {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 14px 0;
+                    border-bottom: 1px solid #f1f5f9;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    span {
+                        font-size: 13px;
+                        color: #6b7280;
+                        font-weight: 500;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        color: #111827;
+                        font-weight: 500;
+                        margin: 0;
+                        text-align: right;
+                    }
+                }
+            }
+
+            .btn {
+                margin-top: 15px;
+
+                button {
+                    padding: 10px 18px;
+                    border: none;
+                    border-radius: 10px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    transition: background-color 0.3s ease, transform 0.2s ease;
+                }
+
+                .btn-home {
+                    background-color: #f3f4f6;
+                    color: #111827;
+                    margin-right: 10px;
+                    cursor: pointer;
+
+
+                }
+
+                .btn-home:hover {
+                    background-color: #e5e7eb;
+                    transform: translateY(-2px);
+                }
+
+                .btn-edit {
+                    background-color: #3b82f6;
+                    color: #fff;
+                    margin-right: 10px;
+                    cursor: pointer;
+
+
+                }
+
+                .btn-edit:hover {
+                    background-color: #2563eb;
+                    transform: translateY(-2px);
+                }
+
+                .btn-resetpass {
+                    background-color: #22c55e;
+                    color: #ffffff;
+                    margin-right: 10px;
+                    cursor: pointer;
+
+
+                }
+
+                .btn-resetpass:hover {
+                    background-color: #16a34a;
+                    transform: translateY(-2px);
+                }
+            }
+
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+        padding: 26px;
+
+        .profile-card {
+            .profile-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+
+                p {
+                    text-align: left;
+                }
+            }
+        }
+    }
+}

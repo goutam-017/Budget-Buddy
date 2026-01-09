@@ -1,0 +1,102 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="cards">
+            <div class="card">
+                <div class="income">
+                    <h3>Total Income</h3>
+                    <h1>₹{{total_income}}</h1>
+                </div>
+                <button onclick="window.location.href=`{% url 'income' %}`" class="btn-income">Add Income</button>
+            </div>
+
+            <div class="card">
+                <div class="expenses">
+                    <h3>Total Expenses</h3>
+                    <h1>₹{{total_expense}}</h1>
+                </div>
+                <button onclick="window.location.href=`{% url 'expense' %}`" class="btn-expenses">Add Expenses</button>
+            </div>
+
+            <div class="card">
+                <div class="budget">
+                    <h3>Total Budget For This Month</h3>
+                    <h1>₹{{total_budget}}</h1>
+                </div>
+                <button onclick="window.location.href=`{% url 'budget' %}`" class="btn-budget">Add Budget</button>
+            </div>
+        </div>
+        <div class="h-line">
+            <!-- middle horizontal bar line -->
+        </div>
+        <div class="bottomcards">
+            <div class="card">
+                <div class="balance">
+                    <h3>Current Available Balance</h3>
+                    <h1>₹{{balance}}</h1>
+                    <p>Net balance from all transactions.</p>
+                </div>
+                <button style="visibility: hidden;" class="btn-expenses"><a href="">Add Expenses</a></button>
+            </div>
+
+            <div class="chart">
+                <p>Track your Overall Financial Status with Graph.</p>
+                <canvas id="financeChart" data-income="{{ total_income }}" data-expense="{{ total_expense }}"
+                    data-budget="{{ total_budget }}" data-balance="{{ balance }}">
+                </canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const canvas = document.getElementById('financeChart');
+            if (!canvas) return;
+
+            const income = Number(canvas.dataset.income);
+            const expense = Number(canvas.dataset.expense);
+            const budget = Number(canvas.dataset.budget);
+            const balance = Number(canvas.dataset.balance);
+
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: ['Budget', 'Income', 'Expenses', 'Balance'],
+                    datasets: [{
+                        data: [budget, income, expense, balance],
+                        backgroundColor: ['#ffde21', '#22c55e', '#ef4444', '#3b82f6'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+
+</center>
+{% endblock %}

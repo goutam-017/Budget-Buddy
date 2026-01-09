@@ -1,0 +1,56 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/profilepage.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="container">
+
+            <div class="head-text">
+                <h1>Your Profile</h1>
+                <p>View your account details</p>
+            </div>
+
+            <div class="profile-img">
+                <div class="show-img">
+                    {% for i in data %}
+                    <img src="{{i.uimage.url}}" alt="Profile Image">
+                    {% empty %}
+                    <img src="{% static 'images/default.png' %}" alt="Profile Image">
+                    {% endfor %}
+                </div>
+            </div>
+
+
+            <div class="profile-card">
+                <div class="profile-row">
+                    <span>Username</span>
+                    <p>{{ user.username }}</p>
+                </div>
+                <div class="profile-row">
+                    <span>Your Name</span>
+                    <p>{{ user.first_name }} {{ user.last_name }}</p>
+                </div>
+
+                <div class="profile-row">
+                    <span>Email</span>
+                    <p>{{ user.email }}</p>
+                </div>
+            </div>
+
+            <div class="btn">
+                <button onclick="window.location.href=`{% url 'home' %}`" class="btn-home">← Back to Home</button>
+                <button onclick="window.location.href=`{% url 'e_f_profile' %}`" class="btn-edit">Edit Profile</button>
+                <button onclick="window.location.href=`{% url 'resetpass' %}`" class="btn-resetpass">Reset Password
+                    →</button>
+            </div>
+        </div>
+    </div>
+
+</center>
+{% endblock %}

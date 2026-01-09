@@ -1,0 +1,47 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/expense.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="container">
+            <h1>Update Expense Here</h1>
+            <p>Track your spending to manage your budget effectively.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="category">Category</label>
+                <select name="category" id="category" required>
+                    <option value="{{data.category}}">Select category</option>
+                    <option>Food</option>
+                    <option>Shopping</option>
+                    <option>Entertainment</option>
+                    <option>Transportation</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="amount">Amount</label>
+                <input value="{{data.amount}}" type="number" name="amount" id="amount" placeholder="Enter expense amount" required>
+
+                <label for="date">Date</label>
+                <input value="{{data.date}}" type="date" name="date" id="date" required>
+
+                <label for="description">Description (optional)</label>
+                <input value="{{data.description}}" type="text" name="description" id="description" placeholder="Short note about the expense">
+
+                <button type="submit" class="btn-expenses">Save</button>
+            </form>
+
+            <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+
+</center>
+{% endblock %}

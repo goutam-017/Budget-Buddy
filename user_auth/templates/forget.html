@@ -1,0 +1,26 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/forgetpass.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    <div class="forget">
+        <h2 style="font-size: 32px; margin-bottom: 20px;">Change your Password Here...</h2> <br>
+
+        {% if error %}
+        <h4 style="color: red;">user not found. <br>Try again!!</h4>
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" id="" placeholder="Enter Your Username:"> <br><br>
+
+            <button type="submit">Enter</button>
+
+        </form>
+    </div>
+</center>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/incomepage.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="container">
+            <h1>Income History</h1>
+            <p>View all your income records.</p>
+
+            <!-- Filter Section -->
+            <!-- <div class="filter-box">
+            <input type="date" name="from_date">
+            <input type="date" name="to_date">
+
+            <button class="btn-filter" type="submit">Filter</button></div> -->
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Frequency</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in income %}
+                    <tr class="income">
+                        <td>{{ i.date }}</td>
+                        <td>{{ i.category }}</td>
+                        <td>₹{{ i.amount }}</td>
+                        <td>{{ i.frequency }}</td>
+                        <td>
+                            <a href="{% url 'e_f_income' i.id %}">Edit</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No income records found.</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"></td>
+                        <td class="total-text">Total: </td>
+                        <td>₹{{ total_income }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <button onclick="window.location.href=`{% url 'home' %}`" class="btn-home">← Back to Home</button>
+            <button onclick="window.location.href=`{% url 'income' %}`" class="btn-income">Add Income →</button>
+        </div>
+    </div>
+
+</center>
+{% endblock %}

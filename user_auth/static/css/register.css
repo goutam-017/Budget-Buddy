@@ -1,0 +1,71 @@
+center {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.register {
+    width: 350px;
+    padding: 20px;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    form {
+        p {
+            margin-bottom: 20px;
+
+            a {
+                color: lightseagreen;
+                text-decoration: none;
+            }
+
+            :hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.register h1 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.register input[type="text"],
+.register input[type="email"],
+.register input[type="password"] {
+    width: 250px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.register input:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.15);
+}
+
+.register button {
+    width: 150px;
+    padding: 10px;
+    background-color: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.register button:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+}

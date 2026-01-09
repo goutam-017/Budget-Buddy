@@ -1,0 +1,61 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/budget.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="container">
+            <h1>Set Budget</h1>
+            <p>Define monthly spending limits to stay in control of your finances.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="category">Category</label>
+                <select name="category" id="category" required>
+                    <option value="">Select category</option>
+                    <option>Food</option>
+                    <option>Shopping</option>
+                    <option>Entertainment</option>
+                    <option>Transportation</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="amount">Budget Amount</label>
+                <input type="number" name="amount" id="amount" placeholder="Enter budget amount" required>
+
+                <label for="month">Month</label>
+                <select name="month" id="month" required>
+                    <option value="">Select month</option>
+                    <option value="Jan">January</option>
+                    <option value="Feb">February</option>
+                    <option value="Mar">March</option>
+                    <option value="Apr">April</option>
+                    <option value="May">May</option>
+                    <option value="Jun">June</option>
+                    <option value="Jul">July</option>
+                    <option value="Aug">August</option>
+                    <option value="Sep">September</option>
+                    <option value="Oct">October</option>
+                    <option value="Nov">November</option>
+                    <option value="Dec">December</option>
+                </select>
+
+                <label for="year">Year</label>
+                <input type="number" name="year" id="year" placeholder="2026" required>
+
+                <button type="submit" class="btn-budget">Set Budget</button>
+            </form>
+
+            <a href="{% url 'budgetpage' %}" class="back-link">← Back </a>
+        </div>
+    </div>
+
+</center>
+{% endblock %}

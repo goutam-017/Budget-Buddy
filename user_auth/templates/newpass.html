@@ -1,0 +1,32 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/newpass.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    <div class="newpass">
+        <h1 style="font-size: 32px; margin-bottom: 20px;">Enter New Password Here...</h1><br>
+
+        {% if error %}
+        <h4 style="color: red; margin-bottom: 5px;">New Password should not be simmilar to old password. <br> Try again!!</h4>
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <input type="password" name="password" id="" placeholder="Enter New Password"> <br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <br>
+
+    {% if pass %}
+    <h3 style="color: red;">Password must be at least 8 characters and include uppercase, lowercase, number, and special
+        character.</h3>
+    {% endif %}
+</center>
+{% endblock %}

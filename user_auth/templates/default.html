@@ -1,0 +1,22 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/default.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="block">
+    <div class="body-text">
+        <h1>Welcome to BudgetBuddy 💸</h1>
+        <h2>Let me be your Buddy to manage your expenses . Let's Get Started!</h2>
+
+        <button onclick="window.location.href=`{% url 'login_' %}`">Get Started</button>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 BudgetBuddy · Track Smart, Spend Smarter
+</footer>
+{% endblock %}

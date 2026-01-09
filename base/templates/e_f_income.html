@@ -1,0 +1,52 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/income.css' %}">
+{% endblock %}
+
+{% block content %}
+<center>
+    {% include 'sidebar.html' %}
+    <div class="rightside-bar">
+        <div class="container">
+            <h1>Update Income Here</h1>
+            <p>Record your income to keep your finances up to date.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+
+                <label for="category">Category</label>
+                <select value="" name="category" id="category" required>
+                    <option value="{{data.category}}">Select category</option>
+                    <option>Salary</option>
+                    <option>Freelance</option>
+                    <option>Bonus</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="amount">Amount</label>
+                <input value="{{data.amount}}" type="number" name="amount" id="amount" placeholder="Enter income amount" required>
+
+                <label for="frequency">Frequency</label>
+                <select name="frequency" id="frequency" required>
+                    <option value="{{data.frequency}}">Select frequency</option>
+                    <option>Monthly</option>
+                    <option>Weekly</option>
+                    <option>Yearly</option>
+                    <option>One-Time</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input value="{{data.date}}" type="date" name="date" id="date" required>
+
+                <button type="submit" class="btn-income">Save</button>
+            </form>
+
+            <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+
+</center>
+{% endblock %}

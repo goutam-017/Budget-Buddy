@@ -1,0 +1,20 @@
+{% load static %}
+<nav>
+    <div class="logo">
+        <p>BudgetBuddy</p>
+    </div>
+    <div class="links">
+        {% if user.is_authenticated %}
+        <div class="if">
+            <p>👋Hello, {{user.first_name}} {{user.last_name}}</p>
+            <a href="{% url 'profile' %}">Profile</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="else">
+        <a href="{% url 'login_' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    </div>
+    {% endif %}
+    </div>
+</nav>
